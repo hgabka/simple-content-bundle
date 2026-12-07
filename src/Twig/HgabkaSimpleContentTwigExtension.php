@@ -9,17 +9,9 @@ use Twig\TwigFunction;
 class HgabkaSimpleContentTwigExtension extends AbstractExtension
 {
     /**
-     * @var SimpleContentManager
-     */
-    protected $contentManager;
-
-    /**
      * PublicTwigExtension constructor.
      */
-    public function __construct(SimpleContentManager $contentManager)
-    {
-        $this->contentManager = $contentManager;
-    }
+    public function __construct(protected SimpleContentManager $contentManager) {}
 
     public function getFunctions(): array
     {

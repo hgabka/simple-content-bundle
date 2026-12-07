@@ -15,19 +15,6 @@ class SimpleContentManager
     public const CACHE_KEY = 'simplecontent';
 
     /**
-     * @var Registry
-     */
-    protected $doctrine;
-
-    /** @var HgabkaUtils */
-    protected $utils;
-
-    /**
-     * @var string
-     */
-    protected $cacheDir;
-
-    /**
      * @var array
      */
     protected $settings;
@@ -45,12 +32,11 @@ class SimpleContentManager
     /**
      * SettingsManager constructor.
      */
-    public function __construct(Registry $doctrine, HgabkaUtils $utils, string $cacheDir)
-    {
-        $this->doctrine = $doctrine;
-        $this->cacheDir = $cacheDir;
-        $this->utils = $utils;
-    }
+    public function __construct(
+        protected Registry $doctrine,
+        protected HgabkaUtils $utils,
+        protected string $cacheDir,
+    ) {}
 
     /**
      * Az összes beállítás lekérdezése a cache-ből.
