@@ -44,9 +44,6 @@ class SimpleContentManager
 
     /**
      * SettingsManager constructor.
-     *
-     * @param Registry $doctrine
-     * @param          $cacheDir
      */
     public function __construct(Registry $doctrine, HgabkaUtils $utils, string $cacheDir)
     {
@@ -72,9 +69,6 @@ class SimpleContentManager
 
     /**
      * Beállítás hozzáadása a cache-hez.
-     *
-     * @param string $name
-     * @param mixed  $value
      */
     public function addContentToCache(SimpleContent $simpleContent): bool
     {
@@ -99,8 +93,6 @@ class SimpleContentManager
 
     /**
      * Beállítás törlése a cache-ből.
-     *
-     * @param string $name
      */
     public function removeFromCache(?string $name): bool
     {
@@ -179,9 +171,6 @@ class SimpleContentManager
         return strtr($content->translate($locale)->getValue(), $params);
     }
 
-    /**
-     * @return FilesystemAdapter
-     */
     protected function getCache(): ?FilesystemAdapter
     {
         if (null === $this->cache) {

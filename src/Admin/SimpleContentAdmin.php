@@ -220,8 +220,6 @@ class SimpleContentAdmin extends AbstractAdmin
 
     /**
      * Visszaadja tömbben a simplecontenthez rögzített css fájlokat.
-     *
-     * @return array
      */
     protected function getCssFilesArray(SimpleContent $scc): array
     {
