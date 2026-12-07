@@ -102,7 +102,7 @@ class SimpleContentManager
      *
      * @param string $name
      */
-    public function removeFromCache($name): bool
+    public function removeFromCache(string $name): bool
     {
         $cache = $this->getCache();
         if ($cache->hasItem(self::CACHE_KEY)) {
