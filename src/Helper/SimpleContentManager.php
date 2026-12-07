@@ -14,20 +14,11 @@ class SimpleContentManager
 {
     public const CACHE_KEY = 'simplecontent';
 
-    /**
-     * @var array
-     */
-    protected $settings;
+    protected ?array $settings = null;
 
-    /**
-     * @var null|FilesystemAdapter
-     */
-    protected $cache;
+    protected ?FilesystemAdapter $cache = null;
 
-    /**
-     * @var array
-     */
-    protected $types = [];
+    protected array $types = [];
 
     /**
      * SettingsManager constructor.

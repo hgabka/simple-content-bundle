@@ -24,17 +24,14 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 
 class SimpleContentAdmin extends AbstractAdmin
 {
-    /** @var SimpleContentManager */
-    protected $manager;
+    protected ?SimpleContentManager $manager = null;
 
-    /** @var Security */
-    protected $security;
+    protected ?Security $security = null;
 
-    /** @var HgabkaUtils */
-    protected $utils;
+    protected ?HgabkaUtils $utils = null;
 
     /** @var null|string * */
-    protected $editorMode;
+    protected ?string $editorMode = null;
 
     public function setManager(SimpleContentManager $manager): self
     {
