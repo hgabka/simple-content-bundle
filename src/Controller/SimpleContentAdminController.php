@@ -10,7 +10,7 @@ use function strlen;
 
 class SimpleContentAdminController extends CRUDController
 {
-    public function downloadCssAction($id)
+    public function downloadCssAction($id): \Symfony\Component\HttpFoundation\Response
     {
         $object = $this->admin->getSubject();
         if (!$object) {
