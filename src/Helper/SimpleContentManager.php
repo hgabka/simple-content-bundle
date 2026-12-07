@@ -27,7 +27,8 @@ class SimpleContentManager
         protected Registry $doctrine,
         protected HgabkaUtils $utils,
         protected string $cacheDir,
-    ) {}
+    ) {
+    }
 
     /**
      * Az összes beállítás lekérdezése a cache-ből.

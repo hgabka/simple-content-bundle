@@ -11,7 +11,9 @@ class HgabkaSimpleContentTwigExtension extends AbstractExtension
     /**
      * PublicTwigExtension constructor.
      */
-    public function __construct(protected SimpleContentManager $contentManager) {}
+    public function __construct(protected SimpleContentManager $contentManager)
+    {
+    }
 
     public function getFunctions(): array
     {
