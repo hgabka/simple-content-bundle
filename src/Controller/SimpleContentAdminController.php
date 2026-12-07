@@ -6,6 +6,8 @@ use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
+use function strlen;
+
 class SimpleContentAdminController extends CRUDController
 {
     public function downloadCssAction($id)
@@ -32,7 +34,7 @@ class SimpleContentAdminController extends CRUDController
         $response->headers->set('Pragma', 'public');
         $response->headers->set('Cache-Control', 'must-revalidate, post-check=0, pre-check=0');
         $response->headers->set('Content-type', 'text/css');
-        $response->headers->set('Content-length', \strlen($content));
+        $response->headers->set('Content-length', strlen($content));
 
         return $response;
     }

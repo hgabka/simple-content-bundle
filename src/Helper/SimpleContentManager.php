@@ -7,9 +7,13 @@ use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 
+use function array_key_exists;
+use function is_array;
+
 class SimpleContentManager
 {
     public const CACHE_KEY = 'simplecontent';
+
     /**
      * @var Registry
      */
@@ -17,14 +21,17 @@ class SimpleContentManager
 
     /** @var HgabkaUtils */
     protected $utils;
+
     /**
      * @var string
      */
     protected $cacheDir;
+
     /**
      * @var array
      */
     protected $settings;
+
     /**
      * @var null|FilesystemAdapter
      */
@@ -39,7 +46,7 @@ class SimpleContentManager
      * SettingsManager constructor.
      *
      * @param Registry $doctrine
-     * @param $cacheDir
+     * @param          $cacheDir
      */
     public function __construct(Registry $doctrine, HgabkaUtils $utils, string $cacheDir)
     {
@@ -101,7 +108,7 @@ class SimpleContentManager
         if ($cache->hasItem(self::CACHE_KEY)) {
             $item = $cache->getItem(self::CACHE_KEY);
             $data = $item->get() ?? [];
-            if (\array_key_exists($name, $data)) {
+            if (array_key_exists($name, $data)) {
                 unset($data[$name]);
             }
             $item->set($data);
@@ -157,7 +164,7 @@ class SimpleContentManager
         $locale = $this->utils->getCurrentLocale($locale);
         $cachedValue = $this->getCachedValue($name);
 
-        if (\is_array($cachedValue) && \array_key_exists($locale, $cachedValue)) {
+        if (is_array($cachedValue) && array_key_exists($locale, $cachedValue)) {
             return strtr($cachedValue[$locale], $params);
         }
 

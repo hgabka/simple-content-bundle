@@ -15,10 +15,10 @@ use Sonata\AdminBundle\Filter\Model\FilterData;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\DoctrineORMAdminBundle\Filter\CallbackFilter;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
@@ -231,7 +231,7 @@ class SimpleContentAdmin extends AbstractAdmin
 
         foreach ($cssFiles as $file) {
             $file = trim($file);
-            if ('/' === $file[0] || 0 === strpos($file, 'http://') || 0 === strpos($file, 'https://')) {
+            if ('/' === $file[0] || str_starts_with($file, 'http://') || str_starts_with($file, 'https://')) {
                 $css[] = $file;
             }
         }

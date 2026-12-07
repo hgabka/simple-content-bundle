@@ -18,6 +18,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 class SimpleContent implements TranslatableInterface
 {
     use TimestampableEntity;
+
     use TranslatableTrait;
 
     #[ORM\Id]
