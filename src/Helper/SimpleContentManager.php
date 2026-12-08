@@ -12,7 +12,7 @@ use function is_array;
 
 class SimpleContentManager
 {
-    public const CACHE_KEY = 'simplecontent';
+    public const string CACHE_KEY = 'simplecontent';
 
     protected ?array $settings = null;
 
