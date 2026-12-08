@@ -86,3 +86,9 @@ MIT, lásd: [LICENSE](LICENSE).
 - Minimum PHP 8.4.
 - Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
 - BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
+
+## 8.2.0: típusos osztálykonstansok és további típusok
+
+- Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
+- További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
+- BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
