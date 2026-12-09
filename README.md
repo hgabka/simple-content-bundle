@@ -92,3 +92,7 @@ MIT, lásd: [LICENSE](LICENSE).
 - Minden literális értékű osztálykonstans natív típust kapott (`public const string X = ...`, PHP 8.3+).
 - További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
 - BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
+
+## 8.9.4
+
+- Nincs funkcionális változás: a bundle-ök közös verziót kaptak. Minimum: `hgabka/utils-bundle` ^8.9.4.
