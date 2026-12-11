@@ -2,6 +2,9 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Helper;
 
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Doctrine\ORM\EntityRepository;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
@@ -33,7 +36,7 @@ class SimpleContentManagerTest extends TestCase
         if (!is_dir($dir)) {
             return;
         }
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $file) {
             $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
         }
         rmdir($dir);
@@ -41,7 +44,7 @@ class SimpleContentManagerTest extends TestCase
 
     private function content(string $name, array $values): SimpleContent
     {
-        $content = (new SimpleContent())->setName($name);
+        $content = new SimpleContent()->setName($name);
         foreach ($values as $locale => $value) {
             $content->translate($locale)->setValue($value);
         }
@@ -71,6 +74,15 @@ class SimpleContentManagerTest extends TestCase
     public function testUnknownContentIsEmptyString(): void
     {
         $this->assertSame('', $this->manager()->getContent('missing'));
+    }
+
+    public function testAContentWithoutValueIsEmptyString(): void
+    {
+        $manager = $this->manager();
+        $content = new SimpleContent()->setName('empty');
+        $this->store['empty'] = $content;
+
+        $this->assertSame('', $manager->getContent('empty', ['{x}' => 'y']));
     }
 
     public function testContentIsLoadedFromTheDatabaseOnceAndThenCached(): void

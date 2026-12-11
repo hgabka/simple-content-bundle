@@ -14,6 +14,7 @@ use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
 use Sonata\AdminBundle\Filter\Model\FilterData;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
+use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 use Sonata\DoctrineORMAdminBundle\Filter\CallbackFilter;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -22,6 +23,9 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
+/**
+ * @extends AbstractAdmin<SimpleContent>
+ */
 class SimpleContentAdmin extends AbstractAdmin
 {
     protected ?SimpleContentManager $manager = null;
@@ -76,7 +80,7 @@ class SimpleContentAdmin extends AbstractAdmin
         $this->manager->addContentToCache($object);
     }
 
-    public function toString($object): string
+    public function toString(object $object): string
     {
         return (string) $object->translate($this->utils->getCurrentLocale())->getDescription();
     }
@@ -88,9 +92,11 @@ class SimpleContentAdmin extends AbstractAdmin
 
     protected function configureQuery(ProxyQueryInterface $query): ProxyQueryInterface
     {
-        $alias = current($query->getRootAliases());
+        if ($query instanceof ProxyQuery) {
+            $alias = current($query->getRootAliases());
 
-        $query->leftJoin($alias . '.translations', 'tr');
+            $query->leftJoin($alias . '.translations', 'tr');
+        }
 
         return $query;
     }
@@ -107,7 +113,7 @@ class SimpleContentAdmin extends AbstractAdmin
             ->add('search', CallbackFilter::class, [
                 'label' => 'hg_simple_content.label.search',
                 'callback' => static function (ProxyQueryInterface $query, string $alias, string $field, FilterData $data) {
-                    if (!$data->hasValue() || empty($data->getValue())) {
+                    if (!$query instanceof ProxyQuery || !$data->hasValue() || empty($data->getValue())) {
                         return false;
                     }
 
@@ -174,14 +180,14 @@ class SimpleContentAdmin extends AbstractAdmin
             'extraAllowedContent' => '*[*](*){*}',
         ];
 
-        if ($this->getSubject()->getId()) {
-            $obj = $this->getSubject();
+        $obj = $this->getSubject();
+        if ($obj->getId()) {
             if ($obj->getWidth()) {
                 $config['width'] = $obj->getWidth();
             }
             $css = $this->getCssFilesArray($obj);
             if (!empty($css)) {
-                array_unshift($css, ['/ckeditor/contents.css']);
+                array_unshift($css, '/ckeditor/contents.css');
                 $config['contentsCss'] = $css;
             }
         }
@@ -218,6 +224,9 @@ class SimpleContentAdmin extends AbstractAdmin
     /**
      * Visszaadja tömbben a simplecontenthez rögzített css fájlokat.
      */
+    /**
+     * @return list<string>
+     */
     protected function getCssFilesArray(SimpleContent $scc): array
     {
         $cssFiles = $scc->getCssFiles();
@@ -226,6 +235,9 @@ class SimpleContentAdmin extends AbstractAdmin
 
         foreach ($cssFiles as $file) {
             $file = trim($file);
+            if ('' === $file) {
+                continue;
+            }
             if ('/' === $file[0] || str_starts_with($file, 'http://') || str_starts_with($file, 'https://')) {
                 $css[] = $file;
             }

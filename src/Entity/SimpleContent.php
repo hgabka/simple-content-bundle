@@ -39,10 +39,12 @@ class SimpleContent implements TranslatableInterface
     protected ?int $width = null;
 
     /**
+     * @var Collection<int, SimpleContentTranslation>
+     *
      * @Hgabka\Translations(targetEntity="Hgabka\SimpleContentBundle\Entity\SimpleContentTranslation")
      */
     #[Hgabka\Translations(targetEntity: SimpleContentTranslation::class)]
-    private Collection|array|null $translations = null;
+    private Collection $translations; // @phpstan-ignore property.onlyWritten
 
     /**
      * constructor.

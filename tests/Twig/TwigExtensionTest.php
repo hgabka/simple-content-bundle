@@ -2,6 +2,7 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Twig;
 
+use Twig\Node\Node;
 use Hgabka\SimpleContentBundle\Helper\SimpleContentManager;
 use Hgabka\SimpleContentBundle\Twig\HgabkaSimpleContentTwigExtension;
 use PHPUnit\Framework\TestCase;
@@ -20,10 +21,10 @@ class TwigExtensionTest extends TestCase
 
     public function testFunctionIsRegisteredAsHtmlSafe(): void
     {
-        $functions = (new HgabkaSimpleContentTwigExtension($this->createStub(SimpleContentManager::class)))->getFunctions();
+        $functions = new HgabkaSimpleContentTwigExtension($this->createStub(SimpleContentManager::class))->getFunctions();
 
         $this->assertCount(1, $functions);
         $this->assertSame('render_simple_content', $functions[0]->getName());
-        $this->assertSame(['html'], $functions[0]->getSafe(new \Twig\Node\Node()));
+        $this->assertSame(['html'], $functions[0]->getSafe(new Node()));
     }
 }

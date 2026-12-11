@@ -2,6 +2,7 @@
 
 namespace Hgabka\SimpleContentBundle\DependencyInjection;
 
+use Exception;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -16,6 +17,9 @@ class HgabkaSimpleContentExtension extends Extension
 {
     /**
      * {@inheritdoc}
+     */
+    /**
+     * @throws Exception
      */
     public function load(array $configs, ContainerBuilder $container): void
     {

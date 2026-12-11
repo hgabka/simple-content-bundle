@@ -2,6 +2,7 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Admin;
 
+use ReflectionMethod;
 use Hgabka\SimpleContentBundle\Admin\SimpleContentAdmin;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\SimpleContentBundle\Helper\SimpleContentManager;
@@ -58,16 +59,25 @@ class SimpleContentAdminTest extends TestCase
 
     public function testCssFilesAreFilteredToUrlsAndAbsolutePaths(): void
     {
-        $content = (new SimpleContent())->setCssFiles("/css/a.css\n  https://cdn.example/b.css \nrelative.css\nhttp://x/c.css");
+        $content = new SimpleContent()->setCssFiles("/css/a.css\n  https://cdn.example/b.css \nrelative.css\nhttp://x/c.css");
 
-        $result = (new \ReflectionMethod(SimpleContentAdmin::class, 'getCssFilesArray'))->invoke($this->admin(), $content);
+        $result = new ReflectionMethod(SimpleContentAdmin::class, 'getCssFilesArray')->invoke($this->admin(), $content);
 
         $this->assertSame(['/css/a.css', 'https://cdn.example/b.css', 'http://x/c.css'], $result);
     }
 
+    public function testBlankLinesOfTheCssFilesAreSkipped(): void
+    {
+        $content = new SimpleContent()->setCssFiles("/css/a.css\n\n   \n/css/b.css\n");
+
+        $result = new ReflectionMethod(SimpleContentAdmin::class, 'getCssFilesArray')->invoke($this->admin(), $content);
+
+        $this->assertSame(['/css/a.css', '/css/b.css'], $result);
+    }
+
     public function testNoCssFilesGiveEmptyList(): void
     {
-        $result = (new \ReflectionMethod(SimpleContentAdmin::class, 'getCssFilesArray'))->invoke($this->admin(), new SimpleContent());
+        $result = new ReflectionMethod(SimpleContentAdmin::class, 'getCssFilesArray')->invoke($this->admin(), new SimpleContent());
 
         $this->assertSame([], $result);
     }

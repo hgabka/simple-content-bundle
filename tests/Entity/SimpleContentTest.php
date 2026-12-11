@@ -2,6 +2,7 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Entity;
 
+use RuntimeException;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\SimpleContentBundle\Entity\SimpleContentTranslation;
 use PHPUnit\Framework\TestCase;
@@ -39,8 +40,8 @@ class SimpleContentTest extends TestCase
 
     public function testTranslateWithoutLocaleNeedsCurrentLocale(): void
     {
-        $this->expectException(\RuntimeException::class);
-        (new SimpleContent())->translate();
+        $this->expectException(RuntimeException::class);
+        new SimpleContent()->translate();
     }
 
     public function testDescriptionIsReadFromTheTranslation(): void
@@ -55,9 +56,14 @@ class SimpleContentTest extends TestCase
         $this->assertNull($content->getDescription('en'));
     }
 
+    public function testTheTranslatableOfATranslationIsNullWithoutAContent(): void
+    {
+        $this->assertNull(new SimpleContentTranslation()->getTranslatable());
+    }
+
     public function testTranslationValue(): void
     {
-        $translation = (new SimpleContentTranslation())->setValue('<p>x</p>');
+        $translation = new SimpleContentTranslation()->setValue('<p>x</p>');
 
         $this->assertSame('<p>x</p>', $translation->getValue());
     }

@@ -14,10 +14,12 @@ class SimpleContentManager
 {
     public const string CACHE_KEY = 'simplecontent';
 
+    /** @var null|array<string, array<string, null|string>> */
     protected ?array $settings = null;
 
     protected ?FilesystemAdapter $cache = null;
 
+    /** @var array<string, mixed> */
     protected array $types = [];
 
     /**
@@ -33,9 +35,9 @@ class SimpleContentManager
     /**
      * Az összes beállítás lekérdezése a cache-ből.
      *
-     * @return array
+     * @return array<string, array<string, null|string>>
      */
-    public function getCacheData()
+    public function getCacheData(): array
     {
         $cache = $this->getCache();
         if (!$cache->hasItem(self::CACHE_KEY)) {
@@ -97,6 +99,9 @@ class SimpleContentManager
     /**
      * Újraépíti a teljes cache-t az adatbázisból.
      */
+    /**
+     * @return array<string, array<string, null|string>>
+     */
     public function regenerateCache(): array
     {
         $this->clearCache();
@@ -124,18 +129,24 @@ class SimpleContentManager
         $cache->clear();
     }
 
+    /**
+     * @return array<string>
+     */
     public function getLocales(): array
     {
         return $this->utils->getAvailableLocales();
     }
 
+    /**
+     * @param array<string, string> $params
+     */
     public function getContent(string $name, array $params = [], ?string $locale = null): string
     {
         $locale = $this->utils->getCurrentLocale($locale);
         $cachedValue = $this->getCachedValue($name);
 
         if (is_array($cachedValue) && array_key_exists($locale, $cachedValue)) {
-            return strtr($cachedValue[$locale], $params);
+            return strtr((string) $cachedValue[$locale], $params);
         }
 
         $content = $this->doctrine->getRepository(SimpleContent::class)->findOneBy(['name' => $name]);
@@ -146,7 +157,7 @@ class SimpleContentManager
 
         $this->addContentToCache($content);
 
-        return strtr($content->translate($locale)->getValue(), $params);
+        return strtr((string) $content->translate($locale)->getValue(), $params);
     }
 
     protected function getCache(): ?FilesystemAdapter
@@ -163,7 +174,10 @@ class SimpleContentManager
         return $this->cache;
     }
 
-    protected function getCachedValue(string $name)
+    /**
+     * @return null|array<string, null|string>
+     */
+    protected function getCachedValue(string $name): ?array
     {
         $cache = $this->getCache();
         if ($cache->hasItem(self::CACHE_KEY)) {
