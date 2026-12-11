@@ -24,7 +24,7 @@ class SimpleContentTranslation implements TranslationInterface
      * @Hgabka\Translatable(targetEntity=SimpleContent::class)
      */
     #[Hgabka\Translatable(targetEntity: SimpleContent::class)]
-    private ?TranslatableInterface $translatable = null;
+    private ?TranslatableInterface $translatable = null; // @phpstan-ignore property.unusedType
 
     public function getDescription(): ?string
     {
@@ -52,6 +52,6 @@ class SimpleContentTranslation implements TranslationInterface
 
     public function getTranslatable(): ?SimpleContent
     {
-        return $this->translatable;
+        return $this->translatable instanceof SimpleContent ? $this->translatable : null;
     }
 }

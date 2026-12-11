@@ -2,24 +2,28 @@
 
 namespace Hgabka\SimpleContentBundle\Controller;
 
+use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 
 use function strlen;
 
+/**
+ * @extends CRUDController<SimpleContent>
+ */
 class SimpleContentAdminController extends CRUDController
 {
-    public function downloadCssAction($id): Response
+    public function downloadCssAction(int|string $id): Response
     {
-        $object = $this->admin->getSubject();
-        if (!$object) {
+        $object = $this->admin->getObject($id);
+        if (null === $object) {
             throw $this->createNotFoundException(sprintf('unable to find the object with id: %s', $id));
         }
 
         $this->admin->checkAccess('edit', $object);
 
-        $content = $object->getCss();
+        $content = (string) $object->getCss();
         $response = new Response();
         $response->setContent($content);
         $filename = 'simple-content-' . $object->getId() . '.css';
@@ -34,7 +38,7 @@ class SimpleContentAdminController extends CRUDController
         $response->headers->set('Pragma', 'public');
         $response->headers->set('Cache-Control', 'must-revalidate, post-check=0, pre-check=0');
         $response->headers->set('Content-type', 'text/css');
-        $response->headers->set('Content-length', strlen($content));
+        $response->headers->set('Content-length', (string) strlen($content));
 
         return $response;
     }

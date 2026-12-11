@@ -22,6 +22,9 @@ class HgabkaSimpleContentTwigExtension extends AbstractExtension
         ];
     }
 
+    /**
+     * @param array<string, string> $params
+     */
     public function renderSimpleContent(string $name, array $params = [], ?string $locale = null): string
     {
         return $this->contentManager->getContent($name, $params, $locale);

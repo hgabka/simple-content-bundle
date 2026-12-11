@@ -13,7 +13,7 @@ class ConfigurationAndExtensionTest extends TestCase
 {
     public function testEditorModeIsNullByDefault(): void
     {
-        $config = (new Processor())->processConfiguration(new Configuration(), []);
+        $config = new Processor()->processConfiguration(new Configuration(), []);
 
         $this->assertSame(['editor_mode' => null], $config);
     }
@@ -21,7 +21,7 @@ class ConfigurationAndExtensionTest extends TestCase
     public function testExtensionExposesEditorModeAndRegistersServices(): void
     {
         $container = new ContainerBuilder();
-        (new HgabkaSimpleContentExtension())->load([['editor_mode' => 'basic']], $container);
+        new HgabkaSimpleContentExtension()->load([['editor_mode' => 'basic']], $container);
 
         $this->assertSame('basic', $container->getParameter('hgabka_simple_content.editor_mode'));
         $this->assertTrue($container->hasDefinition('hg_simple_content.simple_content_manager'));
