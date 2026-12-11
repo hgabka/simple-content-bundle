@@ -96,3 +96,7 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.9.4
 
 - Nincs funkcionális változás: a bundle-ök közös verziót kaptak. Minimum: `hgabka/utils-bundle` ^8.9.4.
+
+## 8.10.0
+
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes; javítás: a `downloadCssAction` a `getObject($id)`-t használja.
