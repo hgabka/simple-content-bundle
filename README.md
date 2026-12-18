@@ -104,3 +104,8 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.11.0
 
 - A `SimpleContent` és a `SimpleContentTranslation` típusos (`@implements TranslatableInterface<SimpleContentTranslation>`, `TranslationInterface<SimpleContent>`), a felesleges `@phpstan-ignore` megjegyzések kikerültek. Követelmény: `hgabka/utils-bundle` ^8.12.0.
+
+## 8.11.1
+
+- Javítás: a fordítható entitások `$translations` és `$translatable` property-jei `protected` láthatóságúak (PHPStan 7-es szint).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.

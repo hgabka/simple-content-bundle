@@ -50,7 +50,7 @@ class SimpleContent implements TranslatableInterface
      * @Hgabka\Translations(targetEntity="Hgabka\SimpleContentBundle\Entity\SimpleContentTranslation")
      */
     #[Hgabka\Translations(targetEntity: SimpleContentTranslation::class)]
-    private Collection $translations;
+    protected Collection $translations;
 
     /**
      * constructor.

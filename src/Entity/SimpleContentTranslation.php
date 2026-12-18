@@ -29,7 +29,7 @@ class SimpleContentTranslation implements TranslationInterface
      * @Hgabka\Translatable(targetEntity=SimpleContent::class)
      */
     #[Hgabka\Translatable(targetEntity: SimpleContent::class)]
-    private ?SimpleContent $translatable = null;
+    protected ?SimpleContent $translatable = null;
 
     public function getDescription(): ?string
     {
