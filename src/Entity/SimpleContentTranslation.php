@@ -5,13 +5,18 @@ namespace Hgabka\SimpleContentBundle\Entity;
 use Doctrine\ORM\Mapping as ORM;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\Entity\TranslationTrait;
-use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\Doctrine\Translatable\TranslationInterface;
 
+/**
+ * @implements TranslationInterface<SimpleContent>
+ */
 #[ORM\Entity]
 #[ORM\Table(name: 'hg_simple_content_translation')]
 class SimpleContentTranslation implements TranslationInterface
 {
+    /**
+     * @use TranslationTrait<SimpleContent>
+     */
     use TranslationTrait;
 
     #[ORM\Column(name: 'description', type: 'text', nullable: true)]
@@ -24,7 +29,7 @@ class SimpleContentTranslation implements TranslationInterface
      * @Hgabka\Translatable(targetEntity=SimpleContent::class)
      */
     #[Hgabka\Translatable(targetEntity: SimpleContent::class)]
-    private ?TranslatableInterface $translatable = null; // @phpstan-ignore property.unusedType
+    private ?SimpleContent $translatable = null;
 
     public function getDescription(): ?string
     {
