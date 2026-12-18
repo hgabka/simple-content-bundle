@@ -12,6 +12,9 @@ use Hgabka\UtilsBundle\Traits\TimestampableEntity;
 use Hgabka\UtilsBundle\Traits\TranslatableTrait;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
+/**
+ * @implements TranslatableInterface<SimpleContentTranslation>
+ */
 #[ORM\Entity(repositoryClass: SimpleContentRepository::class)]
 #[ORM\Table(name: 'hg_simple_content')]
 #[UniqueEntity(fields: ['name'], message: 'A megadott névvel már létezik tartalom', errorPath: 'name')]
@@ -19,6 +22,9 @@ class SimpleContent implements TranslatableInterface
 {
     use TimestampableEntity;
 
+    /**
+     * @use TranslatableTrait<SimpleContentTranslation>
+     */
     use TranslatableTrait;
 
     #[ORM\Id]
@@ -39,12 +45,12 @@ class SimpleContent implements TranslatableInterface
     protected ?int $width = null;
 
     /**
-     * @var Collection<int, SimpleContentTranslation>
+     * @var Collection<int|string, SimpleContentTranslation>
      *
      * @Hgabka\Translations(targetEntity="Hgabka\SimpleContentBundle\Entity\SimpleContentTranslation")
      */
     #[Hgabka\Translations(targetEntity: SimpleContentTranslation::class)]
-    private Collection $translations; // @phpstan-ignore property.onlyWritten
+    private Collection $translations;
 
     /**
      * constructor.

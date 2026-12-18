@@ -100,3 +100,7 @@ MIT, lásd: [LICENSE](LICENSE).
 ## 8.10.0
 
 - Kódkarbantartás: PHPStan 5-7. szint hibamentes; javítás: a `downloadCssAction` a `getObject($id)`-t használja.
+
+## 8.11.0
+
+- A `SimpleContent` és a `SimpleContentTranslation` típusos (`@implements TranslatableInterface<SimpleContentTranslation>`, `TranslationInterface<SimpleContent>`), a felesleges `@phpstan-ignore` megjegyzések kikerültek. Követelmény: `hgabka/utils-bundle` ^8.12.0.
