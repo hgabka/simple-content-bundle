@@ -7,6 +7,9 @@ use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\SimpleContentBundle\Helper\SimpleContentManager;
 use Hgabka\UtilsBundle\Form\WysiwygType;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use LogicException;
+use Psr\Cache\InvalidArgumentException;
+use RuntimeException;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
@@ -17,6 +20,9 @@ use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 use Sonata\DoctrineORMAdminBundle\Filter\CallbackFilter;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -65,21 +71,40 @@ class SimpleContentAdmin extends AbstractAdmin
         return $this;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function preRemove(object $object): void
     {
         $this->manager->deleteContentFromCache($object);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     * @throws ParameterNotFoundException
+     */
     public function postPersist(object $object): void
     {
         $this->manager->addContentToCache($object);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     * @throws ParameterNotFoundException
+     */
     public function postUpdate(object $object): void
     {
         $this->manager->addContentToCache($object);
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     * @throws RuntimeException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     */
     public function toString(object $object): string
     {
         return (string) $object->translate($this->utils->getCurrentLocale())->getDescription();
@@ -107,6 +132,9 @@ class SimpleContentAdmin extends AbstractAdmin
         $collection->add('downloadCss', $this->getRouterIdParameter() . '/downloadCss');
     }
 
+    /**
+     * @throws LogicException
+     */
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
@@ -127,6 +155,9 @@ class SimpleContentAdmin extends AbstractAdmin
             ]);
     }
 
+    /**
+     * @throws LogicException
+     */
     protected function configureListFields(ListMapper $list): void
     {
         if ($this->security->isGranted('ROLE_SUPER_ADMIN')) {
@@ -150,6 +181,9 @@ class SimpleContentAdmin extends AbstractAdmin
         ;
     }
 
+    /**
+     * @throws ParameterNotFoundException
+     */
     protected function configureFormFields(FormMapper $form): void
     {
         if ($this->security->isGranted('ROLE_SUPER_ADMIN')) {

@@ -10,6 +10,7 @@ use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\SimpleContentBundle\Repository\SimpleContentRepository;
 use Hgabka\UtilsBundle\Traits\TimestampableEntity;
 use Hgabka\UtilsBundle\Traits\TranslatableTrait;
+use RuntimeException;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
@@ -60,6 +61,9 @@ class SimpleContent implements TranslatableInterface
         $this->translations = new ArrayCollection();
     }
 
+    /**
+     * @throws RuntimeException
+     */
     public function __toString(): string
     {
         return (string) $this->getDescription();
@@ -130,6 +134,9 @@ class SimpleContent implements TranslatableInterface
         return SimpleContentTranslation::class;
     }
 
+    /**
+     * @throws RuntimeException
+     */
     public function getDescription(?string $locale = null): ?string
     {
         return $this->translate($locale)->getDescription();

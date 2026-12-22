@@ -5,7 +5,12 @@ namespace Hgabka\SimpleContentBundle\Helper;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Psr\Cache\InvalidArgumentException;
+use RuntimeException;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 
 use function array_key_exists;
 use function is_array;
@@ -35,6 +40,10 @@ class SimpleContentManager
     /**
      * Az összes beállítás lekérdezése a cache-ből.
      *
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     * @throws ParameterNotFoundException
+     *
      * @return array<string, array<string, null|string>>
      */
     public function getCacheData(): array
@@ -49,6 +58,10 @@ class SimpleContentManager
 
     /**
      * Beállítás hozzáadása a cache-hez.
+     *
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     * @throws ParameterNotFoundException
      */
     public function addContentToCache(SimpleContent $simpleContent): bool
     {
@@ -73,6 +86,8 @@ class SimpleContentManager
 
     /**
      * Beállítás törlése a cache-ből.
+     *
+     * @throws InvalidArgumentException
      */
     public function removeFromCache(?string $name): bool
     {
@@ -91,6 +106,9 @@ class SimpleContentManager
         return true;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function deleteContentFromCache(SimpleContent $content): void
     {
         $this->removeFromCache($content->getName());
@@ -100,6 +118,10 @@ class SimpleContentManager
      * Újraépíti a teljes cache-t az adatbázisból.
      */
     /**
+     * @throws InvalidArgumentException
+     * @throws RuntimeException
+     * @throws ParameterNotFoundException
+     *
      * @return array<string, array<string, null|string>>
      */
     public function regenerateCache(): array
@@ -122,6 +144,9 @@ class SimpleContentManager
         return $data;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function clearCache(): void
     {
         $cache = $this->getCache();
@@ -130,6 +155,8 @@ class SimpleContentManager
     }
 
     /**
+     * @throws ParameterNotFoundException
+     *
      * @return array<string>
      */
     public function getLocales(): array
@@ -139,6 +166,12 @@ class SimpleContentManager
 
     /**
      * @param array<string, string> $params
+     *
+     * @throws ParameterNotFoundException
+     * @throws RuntimeException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     * @throws InvalidArgumentException
      */
     public function getContent(string $name, array $params = [], ?string $locale = null): string
     {
@@ -160,6 +193,9 @@ class SimpleContentManager
         return strtr((string) $content->translate($locale)->getValue(), $params);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     protected function getCache(): ?FilesystemAdapter
     {
         if (null === $this->cache) {
@@ -175,6 +211,8 @@ class SimpleContentManager
     }
 
     /**
+     * @throws InvalidArgumentException
+     *
      * @return null|array<string, null|string>
      */
     protected function getCachedValue(string $name): ?array
