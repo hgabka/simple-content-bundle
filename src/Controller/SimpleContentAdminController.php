@@ -3,9 +3,11 @@
 namespace Hgabka\SimpleContentBundle\Controller;
 
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
+use InvalidArgumentException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 use function strlen;
 
@@ -14,6 +16,10 @@ use function strlen;
  */
 class SimpleContentAdminController extends CRUDController
 {
+    /**
+     * @throws InvalidArgumentException
+     * @throws NotFoundHttpException
+     */
     public function downloadCssAction(int|string $id): Response
     {
         $object = $this->admin->getObject($id);
