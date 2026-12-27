@@ -109,3 +109,22 @@ MIT, lásd: [LICENSE](LICENSE).
 
 - Javítás: a fordítható entitások `$translations` és `$translatable` property-jei `protected` láthatóságúak (PHPStan 7-es szint).
 - Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+
+## Headless JSON API
+
+Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+
+```yaml
+hgabka_simplecontent_api:
+    resource: '@HgabkaSimpleContentBundle/Resources/config/routing_api.yaml'
+    prefix: /api/v1
+```
+
+| Végpont | Válasz |
+| --- | --- |
+| `GET /contents/{locale}` | `{locale, contents: {név: érték}}` |
+| `GET /contents/{locale}/{name}` | `{locale, name, value}` |
+
+Az útvonal importálásával **minden** egyszerű tartalom publikus. Az értékek a tárolt formában jönnek, paraméter-behelyettesítés nélkül.
+
+Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.

@@ -3,6 +3,7 @@
 namespace Hgabka\SimpleContentBundle\DependencyInjection;
 
 use Exception;
+use Hgabka\SimpleContentBundle\Api\SimpleContentApiDescription;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -30,5 +31,10 @@ class HgabkaSimpleContentExtension extends Extension
 
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');
+
+        // the endpoints in the OpenAPI description of the node bundle (8.23)
+        if (interface_exists('Hgabka\\NodeBundle\\Api\\OpenApi\\OpenApiProviderInterface')) {
+            $container->register(SimpleContentApiDescription::class)->addTag('hgabka_node.openapi_provider');
+        }
     }
 }

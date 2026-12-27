@@ -25,6 +25,10 @@ services:
         alias: 'hg_simple_content.simple_content_manager'
         public: true
     
+    Hgabka\SimpleContentBundle\Controller\SimpleContentApiController:
+        arguments: ['@hg_simple_content.simple_content_manager', '@hgabka_utils.hgabka_utils']
+        tags: ['controller.service_arguments']
+
     Hgabka\SimpleContentBundle\Controller\SimpleContentAdminController:
         autowire: true
         autoconfigure: true
