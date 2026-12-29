@@ -9,6 +9,9 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+/**
+ * @coversNothing
+ */
 class SimpleContentApiControllerTest extends TestCase
 {
     public function testTheContentsOfALanguage(): void

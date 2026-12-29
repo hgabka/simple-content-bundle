@@ -2,11 +2,14 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Entity;
 
-use RuntimeException;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\SimpleContentBundle\Entity\SimpleContentTranslation;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
+/**
+ * @coversNothing
+ */
 class SimpleContentTest extends TestCase
 {
     public function testScalarAccessorsAreFluent(): void

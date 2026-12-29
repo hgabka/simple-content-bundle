@@ -2,16 +2,19 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Helper;
 
-use FilesystemIterator;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
 use Doctrine\Bundle\DoctrineBundle\Registry;
 use Doctrine\ORM\EntityRepository;
+use FilesystemIterator;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\SimpleContentBundle\Helper\SimpleContentManager;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use PHPUnit\Framework\TestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
+/**
+ * @coversNothing
+ */
 class SimpleContentManagerTest extends TestCase
 {
     private string $cacheDir;
@@ -29,46 +32,6 @@ class SimpleContentManagerTest extends TestCase
     protected function tearDown(): void
     {
         $this->removeDir($this->cacheDir);
-    }
-
-    private function removeDir(string $dir): void
-    {
-        if (!is_dir($dir)) {
-            return;
-        }
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $file) {
-            $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
-        }
-        rmdir($dir);
-    }
-
-    private function content(string $name, array $values): SimpleContent
-    {
-        $content = new SimpleContent()->setName($name);
-        foreach ($values as $locale => $value) {
-            $content->translate($locale)->setValue($value);
-        }
-
-        return $this->store[$name] = $content;
-    }
-
-    private function manager(): SimpleContentManager
-    {
-        $repository = $this->createStub(EntityRepository::class);
-        $repository->method('findOneBy')->willReturnCallback(function (array $criteria): ?SimpleContent {
-            ++$this->lookups;
-
-            return $this->store[$criteria['name']] ?? null;
-        });
-        $repository->method('findAll')->willReturnCallback(fn (): array => array_values($this->store));
-        $doctrine = $this->createStub(Registry::class);
-        $doctrine->method('getRepository')->willReturn($repository);
-
-        $utils = $this->createStub(HgabkaUtils::class);
-        $utils->method('getAvailableLocales')->willReturn(['hu', 'en']);
-        $utils->method('getCurrentLocale')->willReturnCallback(static fn (?string $locale = null): string => $locale ?? 'hu');
-
-        return new SimpleContentManager($doctrine, $utils, $this->cacheDir);
     }
 
     public function testUnknownContentIsEmptyString(): void
@@ -175,5 +138,45 @@ class SimpleContentManagerTest extends TestCase
     public function testLocalesComeFromUtils(): void
     {
         $this->assertSame(['hu', 'en'], $this->manager()->getLocales());
+    }
+
+    private function removeDir(string $dir): void
+    {
+        if (!is_dir($dir)) {
+            return;
+        }
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $file) {
+            $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
+        }
+        rmdir($dir);
+    }
+
+    private function content(string $name, array $values): SimpleContent
+    {
+        $content = new SimpleContent()->setName($name);
+        foreach ($values as $locale => $value) {
+            $content->translate($locale)->setValue($value);
+        }
+
+        return $this->store[$name] = $content;
+    }
+
+    private function manager(): SimpleContentManager
+    {
+        $repository = $this->createStub(EntityRepository::class);
+        $repository->method('findOneBy')->willReturnCallback(function (array $criteria): ?SimpleContent {
+            ++$this->lookups;
+
+            return $this->store[$criteria['name']] ?? null;
+        });
+        $repository->method('findAll')->willReturnCallback(fn (): array => array_values($this->store));
+        $doctrine = $this->createStub(Registry::class);
+        $doctrine->method('getRepository')->willReturn($repository);
+
+        $utils = $this->createStub(HgabkaUtils::class);
+        $utils->method('getAvailableLocales')->willReturn(['hu', 'en']);
+        $utils->method('getCurrentLocale')->willReturnCallback(static fn (?string $locale = null): string => $locale ?? 'hu');
+
+        return new SimpleContentManager($doctrine, $utils, $this->cacheDir);
     }
 }
