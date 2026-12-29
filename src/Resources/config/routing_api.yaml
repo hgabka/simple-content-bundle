@@ -1,0 +1,8 @@
+# Opt-in headless JSON API of the simple contents:
+#
+# hgabka_simplecontent_api:
+#     resource: '@HgabkaSimpleContentBundle/Resources/config/routing_api.yaml'
+#     prefix: /api/v1
+hgabka_simplecontent_api:
+    resource: '@HgabkaSimpleContentBundle/Controller/SimpleContentApiController.php'
+    type: attribute

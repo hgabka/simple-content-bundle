@@ -2,23 +2,18 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Admin;
 
-use ReflectionMethod;
 use Hgabka\SimpleContentBundle\Admin\SimpleContentAdmin;
 use Hgabka\SimpleContentBundle\Entity\SimpleContent;
 use Hgabka\SimpleContentBundle\Helper\SimpleContentManager;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
+/**
+ * @coversNothing
+ */
 class SimpleContentAdminTest extends TestCase
 {
-    private function admin(?SimpleContentManager $manager = null): SimpleContentAdmin
-    {
-        $admin = new SimpleContentAdmin();
-        $admin->setManager($manager ?? $this->createStub(SimpleContentManager::class));
-
-        return $admin;
-    }
-
     public function testCacheIsUpdatedAfterPersistAndUpdate(): void
     {
         $content = new SimpleContent();
@@ -80,5 +75,13 @@ class SimpleContentAdminTest extends TestCase
         $result = new ReflectionMethod(SimpleContentAdmin::class, 'getCssFilesArray')->invoke($this->admin(), new SimpleContent());
 
         $this->assertSame([], $result);
+    }
+
+    private function admin(?SimpleContentManager $manager = null): SimpleContentAdmin
+    {
+        $admin = new SimpleContentAdmin();
+        $admin->setManager($manager ?? $this->createStub(SimpleContentManager::class));
+
+        return $admin;
     }
 }

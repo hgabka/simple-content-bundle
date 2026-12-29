@@ -2,11 +2,14 @@
 
 namespace Hgabka\SimpleContentBundle\Tests\Twig;
 
-use Twig\Node\Node;
 use Hgabka\SimpleContentBundle\Helper\SimpleContentManager;
 use Hgabka\SimpleContentBundle\Twig\HgabkaSimpleContentTwigExtension;
 use PHPUnit\Framework\TestCase;
+use Twig\Node\Node;
 
+/**
+ * @coversNothing
+ */
 class TwigExtensionTest extends TestCase
 {
     public function testRenderSimpleContentDelegatesToManager(): void
