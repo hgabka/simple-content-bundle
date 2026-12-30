@@ -68,6 +68,25 @@ A `SimpleContentAdmin` Sonata admin (csoport: `hg_simple_content.group`) listáz
 
 Fordítások: `Resources/translations` (`hu`, `en`).
 
+## Headless JSON API
+
+Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+
+```yaml
+hgabka_simplecontent_api:
+    resource: '@HgabkaSimpleContentBundle/Resources/config/routing_api.yaml'
+    prefix: /api/v1
+```
+
+| Végpont | Válasz |
+| --- | --- |
+| `GET /contents/{locale}` | `{locale, contents: {név: érték}}` |
+| `GET /contents/{locale}/{name}` | `{locale, name, value}` |
+
+Az útvonal importálásával **minden** egyszerű tartalom publikus. Az értékek a tárolt formában jönnek, paraméter-behelyettesítés nélkül.
+
+Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
+
 ## Tesztek
 
 A `require-dev` tartalmazza a szükséges csomagokat, a hgabka bundle-ök repóit a `composer.json` `repositories` szekciója adja, így a bundle önmagában is telepíthető és tesztelhető (a `git@github.com:...` url-ekhez SSH kulcs kell, kulcs nélkül cseréld őket `https://github.com/...`-ra):
@@ -76,10 +95,6 @@ A `require-dev` tartalmazza a szükséges csomagokat, a hgabka bundle-ök repói
 composer install
 vendor/bin/phpunit
 ```
-
-## Licenc
-
-MIT, lásd: [LICENSE](LICENSE).
 
 ## 8.1.0: PHP 8.4 és típusos property-k
 
@@ -110,21 +125,10 @@ MIT, lásd: [LICENSE](LICENSE).
 - Javítás: a fordítható entitások `$translations` és `$translatable` property-jei `protected` láthatóságúak (PHPStan 7-es szint).
 - Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
 
-## Headless JSON API
+## 8.12.0
 
-Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+- Headless API: az egyszerű tartalmak (lásd [Headless JSON API](#headless-json-api)).
 
-```yaml
-hgabka_simplecontent_api:
-    resource: '@HgabkaSimpleContentBundle/Resources/config/routing_api.yaml'
-    prefix: /api/v1
-```
+## Licenc
 
-| Végpont | Válasz |
-| --- | --- |
-| `GET /contents/{locale}` | `{locale, contents: {név: érték}}` |
-| `GET /contents/{locale}/{name}` | `{locale, name, value}` |
-
-Az útvonal importálásával **minden** egyszerű tartalom publikus. Az értékek a tárolt formában jönnek, paraméter-behelyettesítés nélkül.
-
-Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
+MIT, lásd: [LICENSE](LICENSE).
