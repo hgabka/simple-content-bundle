@@ -96,11 +96,26 @@ composer install
 vendor/bin/phpunit
 ```
 
-## 8.1.0: PHP 8.4 és típusos property-k
+## 8.12.0
 
-- Minimum PHP 8.4.
-- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
-- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
+- Headless API: az egyszerű tartalmak (lásd [Headless JSON API](#headless-json-api)).
+
+## 8.11.1
+
+- Javítás: a fordítható entitások `$translations` és `$translatable` property-jei `protected` láthatóságúak (PHPStan 7-es szint).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+
+## 8.11.0
+
+- A `SimpleContent` és a `SimpleContentTranslation` típusos (`@implements TranslatableInterface<SimpleContentTranslation>`, `TranslationInterface<SimpleContent>`), a felesleges `@phpstan-ignore` megjegyzések kikerültek. Követelmény: `hgabka/utils-bundle` ^8.12.0.
+
+## 8.10.0
+
+- Kódkarbantartás: PHPStan 5-7. szint hibamentes; javítás: a `downloadCssAction` a `getObject($id)`-t használja.
+
+## 8.9.4
+
+- Nincs funkcionális változás: a bundle-ök közös verziót kaptak. Minimum: `hgabka/utils-bundle` ^8.9.4.
 
 ## 8.2.0: típusos osztálykonstansok és további típusok
 
@@ -108,26 +123,11 @@ vendor/bin/phpunit
 - További visszatérési, paraméter- és property-típusok (PHPStan-nal levezetve, a docblockokból és az alapértékekből).
 - BC: ha egy osztály felülír egy típusos konstanst, a típusnak egyeznie vagy szűkebbnek kell lennie; a felülíró metódusok paramétere nem lehet szűkebb a szülőnél. Minimum `hgabka/utils-bundle` ^8.8.
 
-## 8.9.4
+## 8.1.0: PHP 8.4 és típusos property-k
 
-- Nincs funkcionális változás: a bundle-ök közös verziót kaptak. Minimum: `hgabka/utils-bundle` ^8.9.4.
-
-## 8.10.0
-
-- Kódkarbantartás: PHPStan 5-7. szint hibamentes; javítás: a `downloadCssAction` a `getObject($id)`-t használja.
-
-## 8.11.0
-
-- A `SimpleContent` és a `SimpleContentTranslation` típusos (`@implements TranslatableInterface<SimpleContentTranslation>`, `TranslationInterface<SimpleContent>`), a felesleges `@phpstan-ignore` megjegyzések kikerültek. Követelmény: `hgabka/utils-bundle` ^8.12.0.
-
-## 8.11.1
-
-- Javítás: a fordítható entitások `$translations` és `$translatable` property-jei `protected` láthatóságúak (PHPStan 7-es szint).
-- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
-
-## 8.12.0
-
-- Headless API: az egyszerű tartalmak (lásd [Headless JSON API](#headless-json-api)).
+- Minimum PHP 8.4.
+- Az osztályok property-i natív típust kaptak (ahol a kód ezt megengedi), a konstruktorban csak értékül adott paraméterek konstruktor-promóciót.
+- BC: ha egy osztály felülír egy ilyen property-t, a felülíró deklarációnak ugyanazt a típust kell viselnie (a PHP property-típusok invariánsak). Minimum `hgabka/utils-bundle` ^8.5.
 
 ## Licenc
 
